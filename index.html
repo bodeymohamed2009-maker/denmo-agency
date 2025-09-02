@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denmo Agency | عالم من الإبداع</title>
+
+  <meta name="description" content="Denmo Agency - وكالة رائدة في التسويق، إدارة الفعاليات، والحلول الأمنية. بقيادة إسلام محمد نقدم تجارب عالمية لا تُنسى.">
+  <meta name="keywords" content="Denmo, تسويق, فعاليات, حلول أمنية, إبداع, تسويق رقمي, وكالة">
+  <meta name="author" content="Denmo Agency">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #FFD700;
+      --secondary-color: #E0E0E0;
+      --bg-primary: #060606;
+      --bg-secondary: #1A1A1A;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-primary);
+      color: var(--secondary-color);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    .font-serif-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-effect::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      animation: shine 3s infinite;
+      transform: skewX(-20deg);
+    }
+    @keyframes shine {
+      100% { left: 125%; }
+    }
+
+    .glow {
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8),
+                   0 0 20px rgba(255, 215, 0, 0.6),
+                   0 0 30px rgba(255, 215, 0, 0.4);
+    }
+    .text-glow {
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    }
+
+    .card-hover-3d {
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-style: preserve-3d;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+    .card-hover-3d:hover {
+      transform: perspective(1000px) rotateY(3deg) rotateX(3deg) scale(1.03);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      border-color: var(--primary-color);
+    }
+    
+    .btn-glow {
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px var(--primary-color), 0 0 25px var(--primary-color);
+    }
+    .btn-glow:hover {
+      box-shadow: 0 0 30px var(--primary-color), 0 0 45px var(--primary-color);
+      transform: scale(1.05);
+    }
+
+    .icon-hover {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .icon-hover:hover {
+      transform: scale(1.2);
+      color: var(--primary-color);
+    }
+
+    .portfolio-card {
+      transition: all 0.5s ease-in-out;
+      border: 1px solid transparent;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .portfolio-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      border-color: var(--primary-color);
+    }
+
+    .animated-border {
+        position: relative;
+        overflow: hidden;
+    }
+    .animated-border::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, var(--primary-color), transparent, var(--primary-color));
+        background-size: 400% 400%;
+        animation: animate-border 6s linear infinite;
+        opacity: 0.8;
+        filter: blur(8px);
+    }
+    @keyframes animate-border {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .hamburger {
+        cursor: pointer;
+        display: none;
+    }
+    .hamburger span {
+        display: block;
+        width: 30px;
+        height: 3px;
+        background: var(--primary-color);
+        margin: 5px 0;
+        transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
+    .mobile-nav {
+        display: none;
+        position: fixed;
+        top: 80px;
+        right: 0;
+        left: 0;
+        background: var(--bg-primary);
+        z-index: 40;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        border-top: 1px solid var(--primary-color);
+    }
+    .mobile-nav.open {
+        display: block;
+    }
+    
+    @media (max-width: 768px) {
+        .hamburger { display: block; }
+        nav.md\:flex { display: none; }
+        .header-whatsapp { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-gray-950 bg-opacity-80 backdrop-blur-md shadow-xl py-5 px-6 sm:px-8 flex justify-between items-center border-b border-[#FFD700]/10">
+    <a href="#" class="text-3xl sm:text-4xl font-serif-playfair font-extrabold text-[#FFD700] tracking-widest shine-effect">
+      Denmo
+    </a>
+    <nav class="hidden md:flex gap-4 lg:gap-10">
+      <a href="#about" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 relative group font-medium">من نحن<span class="absolute left-0 bottom-[-4px] w-full h-0.5 bg-[#FFD700] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span></a>
+      <a href="#services" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 relative group font-medium">خدماتنا<span class="absolute left-0 bottom-[-4px] w-full h-0.5 bg-[#FFD700] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span></a>
+      <a href="#portfolio" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 relative group font-medium">أعمالنا<span class="absolute left-0 bottom-[-4px] w-full h-0.5 bg-[#FFD700] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span></a>
+      <a href="#social" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 relative group font-medium">تواصل اجتماعي<span class="absolute left-0 bottom-[-4px] w-full h-0.5 bg-[#FFD700] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span></a>
+      <a href="#contact" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 relative group font-medium">تواصل<span class="absolute left-0 bottom-[-4px] w-full h-0.5 bg-[#FFD700] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span></a>
+    </nav>
+    <a href="https://wa.me/201004555406" target="_blank" class="hidden md:block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition-colors header-whatsapp">
+      <i class="fab fa-whatsapp ml-2"></i> واتساب
+    </a>
+
+    <div class="hamburger md:hidden" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-menu">
+    <div class="flex flex-col gap-4 text-center">
+      <a href="#about" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 py-2">من نحن</a>
+      <a href="#services" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 py-2">خدماتنا</a>
+      <a href="#portfolio" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 py-2">أعمالنا</a>
+      <a href="#social" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 py-2">تواصل اجتماعي</a>
+      <a href="#contact" class="text-[#E0E0E0] text-lg hover:text-[#FFD700] transition-colors duration-300 py-2">تواصل</a>
+      <a href="https://wa.me/201004555406" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition-colors mt-4">
+        <i class="fab fa-whatsapp ml-2"></i> واتساب
+      </a>
+    </div>
+  </nav>
+
+  <section class="min-h-screen flex items-center justify-center px-6 md:px-12 bg-gradient-to-br from-[#060606] to-[#1A1A1A] relative overflow-hidden pt-28 pb-16 md:pt-0 md:pb-0">
+    <div class="relative z-10 grid md:grid-cols-2 items-center gap-12 max-w-7xl mx-auto py-24">
+      <div class="text-center md:text-right" data-aos="fade-right">
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif-playfair font-extrabold text-[#FFD700] drop-shadow-3xl leading-tight mb-6 glow">
+          Denmo Agency
+        </h1>
+        <p class="mt-4 max-w-xl md:ml-auto text-lg md:text-2xl text-[#A0A0A0] leading-relaxed">
+          نخلق تجارب استثنائية عبر التسويق، الأمن، وإدارة الفعاليات بجودة عالمية لا تُنسى.
+        </p>
+        <a href="#services" class="btn-glow px-8 py-4 mt-8 md:px-12 md:py-5 inline-block bg-[#FFD700] text-[#060606] font-bold rounded-full shadow-2xl text-lg md:text-xl uppercase tracking-wider hover:scale-105 transition-transform">
+          اكتشف خدماتنا
+        </a>
+      </div>
+      
+      <div class="flex justify-center items-center relative" data-aos="fade-left" data-aos-delay="300">
+        <img src="https://scontent.fcai19-8.fna.fbcdn.net/v/t39.30808-6/542480284_122135043662879710_8945382057750542529_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Slo_RrEuFXgQ7kNvwF1nCHs&_nc_oc=AdkfBwQVg51uINyryCS-YUpz5Xkh26P5yH44Yk2n9Uk_xdLNVVqnwsIRADgbYVPTv80&_nc_zt=23&_nc_ht=scontent.fcai19-8.fna&_nc_gid=C_3ZWjjXHaLqtxPciAMung&oh=00_AfXaWCB1BDp05S3HTd-QWbe_gJ5kXwtt2PxcrY2tqs1uAw&oe=68BD1D9B" loading="lazy" alt="إسلام محمد، رئيس مجلس إدارة Denmo Agency" class="w-full max-w-xs sm:max-w-sm md:max-w-md h-auto rounded-xl shadow-3xl transform hover:scale-105 transition-transform duration-500 border-4 border-[#FFD700]/50 object-cover object-top" />
+        <div class="absolute inset-0 -m-4 blur-2xl bg-[#FFD700]/10 rounded-xl pointer-events-none opacity-70 animate-pulse-slow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-20 px-6 md:px-8 max-w-6xl mx-auto text-center bg-gray-900 rounded-[40px] shadow-3xl relative z-10 -mt-20 border border-[#FFD700]/10" data-aos="fade-up" data-aos-delay="100">
+    <h2 class="text-4xl md:text-5xl font-serif-playfair font-bold text-[#FFD700] mb-8">من نحن</h2>
+    <p class="text-base md:text-xl text-[#E0E0E0] leading-loose max-w-3xl mx-auto mb-10">
+      شركة Denmo Agency هي قصة نجاح متعددة المجالات، بقيادة رئيس مجلس الإدارة المخضرم، <span class="text-[#FFD700] font-bold">إسلام محمد</span>. هدفنا هو صياغة فعاليات شبابية مبتكرة وتجارب لا تُمحى من الذاكرة، حيث يتجلى الشغف بالإبداع والحماس في كل تفصيلة.
+    </p>
+    <div class="grid md:grid-cols-2 gap-8 items-center mt-12">
+        <div class="flex justify-center" data-aos="zoom-in" data-aos-delay="200">
+            <img src="https://images.unsplash.com/photo-1552664730-d307aa945f3c?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="فريق Denmo Agency يعمل" class="w-full max-w-md h-auto rounded-xl shadow-2xl border-2 border-[#FFD700]/30 transform hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="flex justify-center" data-aos="zoom-in" data-aos-delay="300">
+            <img src="https://images.unsplash.com/photo-1549923746-c502d488b314?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="عملاء Denmo Agency" class="w-full max-w-md h-auto rounded-xl shadow-2xl border-2 border-[#FFD700]/30 transform hover:scale-105 transition-transform duration-500" />
+        </div>
+    </div>
+  </section>
+
+  <section id="services" class="py-20 px-6 md:px-8 max-w-7xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+    <h2 class="text-4xl md:text-5xl font-serif-playfair font-bold text-[#FFD700] text-center mb-16 glow">
+      خدماتنا المتميزة
+    </h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+      <div class="card-hover-3d bg-slate-900 p-6 md:p-8 rounded-[30px] shadow-xl text-center" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1519098901941-a12882191942?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="مهرجان فعاليات للأطفال" class="rounded-2xl mb-6 w-full h-48 object-cover object-center transform group-hover:scale-110 transition-transform duration-500 ease-in-out">
+        <h3 class="text-xl md:text-2xl font-bold mb-2 text-glow">إدارة الفعاليات</h3>
+        <p class="text-gray-400">نصمم وننظم فعاليات استثنائية بجودة عالمية تترك أثرًا لا يُنسى.</p>
+      </div>
+      <div class="card-hover-3d bg-slate-900 p-6 md:p-8 rounded-[30px] shadow-xl text-center" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1563207172-ac143577d465?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="خدمات الحلول الأمنية" class="rounded-2xl mb-6 w-full h-48 object-cover object-center transform group-hover:scale-110 transition-transform duration-500 ease-in-out">
+        <h3 class="text-xl md:text-2xl font-bold mb-2 text-glow">الحلول الأمنية</h3>
+        <p class="text-gray-400">نوفر حلول أمنية متكاملة تضمن الأمان والراحة لعملائنا في كل مناسبة.</p>
+      </div>
+      <div class="card-hover-3d bg-slate-900 p-6 md:p-8 rounded-[30px] shadow-xl text-center" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://images.unsplash.com/photo-1542744173-8e433a04595e?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="خدمات التسويق الرقمي" class="rounded-2xl mb-6 w-full h-48 object-cover object-center transform group-hover:scale-110 transition-transform duration-500 ease-in-out">
+        <h3 class="text-xl md:text-2xl font-bold mb-2 text-glow">التسويق الرقمي</h3>
+        <p class="text-gray-400">نرفع مستوى ظهور علامتك التجارية عبر حملات تسويق مبتكرة وفعالة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="py-20 px-6 md:px-8 max-w-7xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+    <h2 class="text-4xl md:text-5xl font-serif-playfair font-bold text-[#FFD700] text-center mb-16 glow">
+      أعمالنا الملهمة
+    </h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+      <div class="relative portfolio-card rounded-[30px] overflow-hidden bg-gray-900 shadow-lg group cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://scontent.fcai19-8.fna.fbcdn.net/v/t39.30808-6/495038540_2609913132703076_3796309277319407878_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=u-NMifYpsVgQ7kNvwFNhKzz&_nc_oc=AdmWwfDHfKtN6sxiIJVFm-8rsgXXHWbfeU5zJSIhHtFgISSRFTI8P69I4saMDCd0nFM&_nc_zt=23&_nc_ht=scontent.fcai19-8.fna&_nc_gid=NbJ5rklb62kK4mAWx-tXmA&oh=00_AfUgeM-NbAn1rdRENmes-k6GsbmH-0xBnfUvREGR9EaUjw&oe=68BD191D" loading="lazy" alt="فعالية Denmo الكبرى في الإسكندرية" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500 ease-in-out" />
+        <div class="p-8 text-center">
+          <h3 class="text-lg md:text-2xl font-semibold text-[#FFD700]">فعالية Denmo الكبرى</h3>
+        </div>
+        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-[#FFD700] text-base md:text-xl font-bold uppercase tracking-wider">شاهد التفاصيل</span>
+        </div>
+      </div>
+      <div class="relative portfolio-card rounded-[30px] overflow-hidden bg-gray-900 shadow-lg group cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1628045934449-d3369f104d53?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="حملة Harley-Davidson المبهرة" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500 ease-in-out" />
+        <div class="p-8 text-center">
+          <h3 class="text-lg md:text-2xl font-semibold text-[#FFD700]">حملة Harley-Davidson</h3>
+        </div>
+        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-[#FFD700] text-base md:text-xl font-bold uppercase tracking-wider">شاهد التفاصيل</span>
+        </div>
+      </div>
+      <div class="relative portfolio-card rounded-[30px] overflow-hidden bg-gray-900 shadow-lg group cursor-pointer" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://images.unsplash.com/photo-1616428453472-a4f6614481b4?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="افتتاح Grand Opening Dodge Power" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500 ease-in-out" />
+        <div class="p-8 text-center">
+          <h3 class="text-lg md:text-2xl font-semibold text-[#FFD700]">افتتاح Dodge Power</h3>
+        </div>
+        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-[#FFD700] text-base md:text-xl font-bold uppercase tracking-wider">شاهد التفاصيل</span>
+        </div>
+      </div>
+      <div class="relative portfolio-card rounded-[30px] overflow-hidden bg-gray-900 shadow-lg group cursor-pointer" data-aos="zoom-in" data-aos-delay="400">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f06b?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="ليالي DJ Vibes الصاخبة" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500 ease-in-out" />
+        <div class="p-8 text-center">
+          <h3 class="text-lg md:text-2xl font-semibold text-[#FFD700]">ليالي DJ Vibes</h3>
+        </div>
+        <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-[#FFD700] text-base md:text-xl font-bold uppercase tracking-wider">شاهد التفاصيل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="social" class="py-20 px-6 md:px-8 bg-slate-950 rounded-[40px] shadow-3xl relative z-10 my-20 border border-[#FFD700]/10 animated-border" data-aos="fade-up" data-aos-delay="500">
+    <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-serif-playfair font-bold text-[#FFD700] mb-8 glow">تواصل معنا على فيسبوك</h2>
+        <p class="text-base md:text-xl text-gray-300 mb-10">
+            اكتشف أحدث أخبارنا، وفعالياتنا، وكواليس مشاريعنا الحصرية. انضم إلى مجتمع Denmo Agency!
+        </p>
+        <div class="flex flex-col items-center gap-6">
+            <img src="https://images.unsplash.com/photo-1563207172-ac143577d465?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="احتفال 50,000 متابع على فيسبوك" class="w-full max-w-sm rounded-xl shadow-lg border-2 border-[#FFD700]/50" data-aos="zoom-in" data-aos-delay="200"/>
+            <a href="https://www.facebook.com/profile.php?id=61576391319550&mibextid=ZbWKwL" target="_blank" class="btn-glow inline-block px-8 py-4 md:px-12 md:py-5 bg-blue-600 text-white font-bold rounded-full shadow-lg text-base md:text-xl uppercase tracking-wider hover:bg-blue-500 transition-colors transform hover:scale-105 mt-6">
+                <i class="fab fa-facebook-f ml-2"></i>
+                انتقل إلى صفحة الفيسبوك
+            </a>
+        </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-6 md:px-8 max-w-5xl mx-auto text-center" data-aos="fade-up" data-aos-delay="600">
+    <h2 class="text-4xl md:text-5xl font-serif-playfair font-bold text-[#FFD700] mb-16 glow">تواصل معنا</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+      <div class="p-6 md:p-8 rounded-[25px] bg-slate-950 shadow-md text-base md:text-xl text-[#E0E0E0] border border-[#A0A0A0]/10 hover:border-[#FFD700] transition-colors duration-300 cursor-pointer">
+        <i class="fas fa-phone-alt mb-2 text-xl md:text-2xl text-[#FFD700] icon-hover"></i>
+        <p>+20 10 04555406</p>
+      </div>
+      <div class="p-6 md:p-8 rounded-[25px] bg-slate-950 shadow-md text-base md:text-xl text-[#E0E0E0] border border-[#A0A0A0]/10 hover:border-[#FFD700] transition-colors duration-300 cursor-pointer">
+        <i class="fas fa-phone-alt mb-2 text-xl md:text-2xl text-[#FFD700] icon-hover"></i>
+        <p>01023485468</p>
+      </div>
+      <div class="p-6 md:p-8 rounded-[25px] bg-slate-950 shadow-md text-base md:text-xl text-[#E0E0E0] border border-[#A0A0A0]/10 hover:border-[#FFD700] transition-colors duration-300 cursor-pointer">
+        <i class="fas fa-phone-alt mb-2 text-xl md:text-2xl text-[#FFD700] icon-hover"></i>
+        <p>+20 12 26964915</p>
+      </div>
+    </div>
+    <a href="https://wa.me/201004555406" target="_blank" class="inline-block mt-16 px-8 py-4 md:px-10 md:py-5 rounded-full bg-gradient-to-r from-green-600 to-green-800 text-white font-bold shadow-2xl text-base md:text-xl hover:scale-107 transition-transform uppercase tracking-wider transform hover:-translate-y-1">
+      <i class="fab fa-whatsapp ml-2"></i> تواصل عبر واتساب
+    </a>
+  </section>
+
+  <footer class="bg-gray-950/70 backdrop-blur-sm text-center py-8 border-t border-[#FFD700]/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <a href="#" class="text-3xl sm:text-4xl font-serif-playfair font-extrabold text-[#FFD700] tracking-widest shine-effect">
+        Denmo
+      </a>
+      <p class="mt-4 text-gray-400">&copy; 2024 Denmo Agency. جميع الحقوق محفوظة.</p>
+      <div class="mt-6 flex justify-center space-x-6">
+        <a href="#" class="text-gray-400 hover:text-[#FFD700] transition-colors duration-300"><i class="fab fa-facebook-f text-2xl"></i></a>
+        <a href="#" class="text-gray-400 hover:text-[#FFD700] transition-colors duration-300"><i class="fab fa-instagram text-2xl"></i></a>
+        <a href="#" class="text-gray-400 hover:text-[#FFD700] transition-colors duration-300"><i class="fab fa-linkedin-in text-2xl"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+
+    document.getElementById('hamburger-menu').addEventListener('click', function() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        this.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+    });
+
+    document.querySelectorAll('#mobile-menu a').forEach(item => {
+        item.addEventListener('click', () => {
+            const hamburger = document.getElementById('hamburger-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            hamburger.classList.remove('open');
+            mobileMenu.classList.remove('open');
+        });
+    });
+  </script>
+
+</body>
+</html>
